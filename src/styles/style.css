@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, nord, forest, sunset;
+}
+
+:root {
+  --color-primary: oklch(54.6% .245 262.881);
+  --primary: oklch(54.6% .245 262.881);
+  --primary-content: oklch(95% .01 262.881);
+}
+
+@theme {
+  --font-family-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* 保持滑块圆形 */
+body {
+  font-family: var(--font-family-sans);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  border-radius: 50%; /* 圆形 */
+  width: 16px;        /* 可自定义大小 */
+  height: 16px;
+}
+input[type="range"]::-moz-range-thumb {
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+}
+input[type="range"]::-ms-thumb {
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+}
