@@ -20,7 +20,7 @@ interface ExportTableProps {
 
 export const ExportTable: React.FC<ExportTableProps> = ({ data, onAction, viewMode }) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(50);
   const [menuVisible, setMenuVisible] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'info' | 'error' } | null>(null);
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
@@ -107,17 +107,17 @@ export const ExportTable: React.FC<ExportTableProps> = ({ data, onAction, viewMo
   );
 
   const renderTable = () => (
-    <div className="overflow-x-auto rounded-lg bg-base-100">
+    <div className="rounded-lg bg-base-100">
       <table className="table w-full select-none whitespace-nowrap text-base">
         <thead>
           <tr className="text-base text-base-content/60">
-            <th className="text-left w-36">导出创建时间</th>
-            <th className="w-24 text-left">任务状态</th>
-            <th className="text-left">内容名称</th>
-            <th className="w-24 text-left">时长</th>
-            <th className="w-24 text-left">文件大小</th>
-            <th className="text-left w-36">视频生成时间</th>
-            <th className="w-20 text-left">操作</th>
+            <th className="sticky top-0 z-10 bg-base-100 text-left w-36">导出创建时间</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-24 text-left">任务状态</th>
+            <th className="sticky top-0 z-10 bg-base-100 text-left">内容名称</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-24 text-left">时长</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-24 text-left">文件大小</th>
+            <th className="sticky top-0 z-10 bg-base-100 text-left w-36">视频生成时间</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-20 text-left">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -154,8 +154,8 @@ export const ExportTable: React.FC<ExportTableProps> = ({ data, onAction, viewMo
   );
 
   return (
-    <div className="flex flex-col flex-1 gap-4">
-      <div className="flex-1">
+    <div className="flex flex-col flex-1 gap-4 min-h-0">
+      <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto">
         {viewMode === 'table' ? renderTable() : renderCards()}
       </div>
 

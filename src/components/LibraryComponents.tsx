@@ -28,7 +28,7 @@ interface LibraryTableProps {
   viewMode: 'table' | 'card';
 }
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 50;
 
 export const LibraryTable: React.FC<LibraryTableProps> = ({ data, onAction, viewMode }) => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -102,18 +102,18 @@ export const LibraryTable: React.FC<LibraryTableProps> = ({ data, onAction, view
   );
 
   return (
-    <div className="flex flex-col flex-1 gap-4">
-      <div className="flex-1">
+    <div className="flex flex-col flex-1 gap-4 min-h-0">
+      <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto">
         {viewMode === 'table' ? (
-        <div className="overflow-x-auto rounded-lg bg-base-100">
+        <div className="rounded-lg bg-base-100">
           <table className="table w-full select-none whitespace-nowrap text-base">
             <thead>
               <tr className="text-base text-base-content/60">
-                <th className="text-left w-36">内容创建时间</th>
-                <th className="text-left">内容名称</th>
-                <th className="text-left w-36">视频录制开始时间</th>
-                <th className="w-24 text-left">时长</th>
-                <th className="w-20 text-left">操作</th>
+                <th className="sticky top-0 z-10 bg-base-100 text-left w-36">内容创建时间</th>
+                <th className="sticky top-0 z-10 bg-base-100 text-left">内容名称</th>
+                <th className="sticky top-0 z-10 bg-base-100 text-left w-36">视频录制开始时间</th>
+                <th className="sticky top-0 z-10 bg-base-100 w-24 text-left">时长</th>
+                <th className="sticky top-0 z-10 bg-base-100 w-20 text-left">操作</th>
               </tr>
             </thead>
             <tbody>

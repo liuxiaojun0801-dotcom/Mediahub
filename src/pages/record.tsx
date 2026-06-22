@@ -87,7 +87,7 @@ export const RecordPage: React.FC<RecordPageProps> = ({ defaultStatusFilter, def
   };
 
   return (
-    <div className="flex flex-col h-full gap-6">
+    <div className="flex flex-col h-full gap-6 min-h-0">
       <RecorderHeader onAdd={handleAdd} />
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3 flex-wrap">
@@ -140,7 +140,9 @@ export const RecordPage: React.FC<RecordPageProps> = ({ defaultStatusFilter, def
           </button>
         </div>
       </div>
-      <RecorderTable data={filteredRows} onAction={handleAction} searchTerm={searchTerm} viewMode="table" />
+      <div className="flex flex-col flex-1 min-h-0">
+        <RecorderTable data={filteredRows} onAction={handleAction} searchTerm={searchTerm} viewMode="table" />
+      </div>
       <RecorderModal
         key={editingItem?.id ?? 'add'}
         visible={modalVisible}

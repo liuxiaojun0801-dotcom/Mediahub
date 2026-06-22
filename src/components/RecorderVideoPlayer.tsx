@@ -86,6 +86,11 @@ export const VideoPlayer: React.FC<{ channel?: string; onChannelChange?: (channe
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [isPlaying, setIsPlaying] = useState(true);
   const [volume, setVolume] = useState(0.5);
+  const [loadedChannels, setLoadedChannels] = useState<Set<number>>(new Set());
+
+  const handleChannelLoad = (index: number) => {
+    setLoadedChannels(prev => { const next = new Set(prev); next.add(index); return next; });
+  };
   const [speed, setSpeed] = useState(1.0);
   const [progress, setProgress] = useState(0);
   const [wallTime, setWallTime] = useState(() => new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }));
@@ -302,12 +307,22 @@ export const VideoPlayer: React.FC<{ channel?: string; onChannelChange?: (channe
                     const isMjpeg = src.startsWith('/api/mjpeg-proxy?');
                     return (
                     <div key={index} className="relative" style={sources.length === 2 ? { flex: '1 1 0%', aspectRatio: '16/9' } : { width: '100%', height: '100%' }}>
+                      {!loadedChannels.has(index) && (
+                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black">
+                          <svg className="w-10 h-10 text-white/60 animate-spin" viewBox="0 0 24 24" fill="none">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                          </svg>
+                          <span className="mt-2 text-sm text-white/60">加载中</span>
+                        </div>
+                      )}
                       {isMjpeg ? (
                         <img
                           src={src}
                           className="object-cover w-full h-full"
                           alt={`通道${index + 1}`}
                           onDoubleClick={() => handleVideoDblClick(index)}
+                          onLoad={() => handleChannelLoad(index)}
                         />
                       ) : (
                       <video
@@ -318,6 +333,7 @@ export const VideoPlayer: React.FC<{ channel?: string; onChannelChange?: (channe
                         preload="auto"
                         playsInline
                         onLoadedMetadata={(e) => {
+                          handleChannelLoad(index);
                           const video = e.target as HTMLVideoElement;
                           if (video.currentTime === 0 && savedPositions.current[index] > 0) {
                             video.currentTime = savedPositions.current[index];

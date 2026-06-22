@@ -76,7 +76,7 @@ const App: React.FC = () => {
         <div className="fixed inset-0 z-10 bg-black/50 lg:hidden" onClick={() => setSidebarOpen(false)} />
       )}
       <Sidebar activePage={currentPage} onNavigate={handlePageChange} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed((v) => !v)} onLogout={() => setUser(null)} />
-      <div className={`relative flex flex-col flex-1 min-w-0 overflow-y-auto transition-all duration-300 ${sidebarCollapsed ? 'lg:ml-16' : 'lg:ml-65'}`}>
+      <div className={`relative flex flex-col flex-1 min-w-0 min-h-0 transition-all duration-300 ${sidebarCollapsed ? 'lg:ml-16' : 'lg:ml-65'}`}>
         <button
           type="button"
           className="fixed top-4 left-4 z-30 lg:hidden btn btn-ghost btn-sm px-2"
@@ -86,7 +86,7 @@ const App: React.FC = () => {
             <path d="M3 12h18M3 6h18M3 18h18" />
           </svg>
         </button>
-        <div className="flex-1 p-4 pt-14 md:p-6 md:pt-6 lg:p-10">
+        <div className="flex-1 min-h-0 p-4 pt-14 md:p-6 md:pt-6 lg:p-10">
           {renderPage()}
         </div>
       </div>

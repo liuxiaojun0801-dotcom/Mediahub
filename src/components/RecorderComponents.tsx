@@ -41,7 +41,7 @@ interface RecorderTableProps {
 
 export const RecorderTable: React.FC<RecorderTableProps> = ({ data, onAction, searchTerm, viewMode }) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(50);
   const [menuVisible, setMenuVisible] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
   const [menuItems, setMenuItems] = useState<Array<{ label: string; danger?: boolean }>>([]);
@@ -85,16 +85,16 @@ export const RecorderTable: React.FC<RecorderTableProps> = ({ data, onAction, se
   };
 
   const renderTable = () => (
-    <div className="overflow-x-auto rounded-lg bg-base-100">
+    <div className="rounded-lg bg-base-100">
       <table className="table w-full text-base">
         <thead>
           <tr className="text-base text-base-content/60">
-            <th className="w-24 text-left">录制状态</th>
-            <th className="text-left">录像机名称</th>
-            <th className="text-left w-28">所属空间</th>
-            <th className="w-24 text-left">通道状态</th>
-            <th className="w-24 text-left">通道数量</th>
-            <th className="w-20 text-left">操作</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-24 text-left">录制状态</th>
+            <th className="sticky top-0 z-10 bg-base-100 text-left">录像机名称</th>
+            <th className="sticky top-0 z-10 bg-base-100 text-left w-28">所属空间</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-24 text-left">通道状态</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-24 text-left">通道数量</th>
+            <th className="sticky top-0 z-10 bg-base-100 w-20 text-left">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -167,8 +167,8 @@ export const RecorderTable: React.FC<RecorderTableProps> = ({ data, onAction, se
   );
 
   return (
-    <div className="flex flex-col flex-1 gap-4">
-      <div className="flex-1">
+    <div className="flex flex-col flex-1 gap-4 min-h-0">
+      <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto">
         {viewMode === 'table' ? renderTable() : renderCards()}
       </div>
 

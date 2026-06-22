@@ -46,7 +46,7 @@ const LibraryTooltip = ({ active, payload, label }: { active?: boolean; payload?
     <div className="px-3 py-2 text-sm border shadow-sm rounded-xl border-base-200 bg-base-100">
       <p className="font-medium text-base-content">{label}</p>
       <p className="text-primary">累计文件数：{files?.value ?? '-'} 个</p>
-      {size && <p className="text-emerald-500">累计大小：{size.value} GB</p>}
+      {size && <p className="text-emerald-500">累计时长：{size.value} 小时</p>}
     </div>
   );
 };
@@ -82,13 +82,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
       { label: "常态化录制的录像机数量", value: String(allRecorders.filter((r) => r.status === '录制中').length), detail: "个" },
       { label: "循环录制时长", value: "2134", detail: "小时（28.6TB）" },
       { label: "内容库时长", value: "588", detail: "小时" },
-      { label: "内容库文件数", value: String(lastLib.文件数), detail: `个（${lastLib.文件大小}GB）` },
+      { label: "内容库文件数", value: String(lastLib.文件数), detail: "个" },
       { label: "通道异常", value: String(abnormalCount), detail: "个" },
     ];
   }, []);
 
   return (
-  <div className="space-y-6">
+  <div className="h-full overflow-y-auto space-y-6">
     <h1 className="text-2xl font-semibold text-base-content">首页</h1>
 
     {/* 核心数据指标 */}
@@ -155,7 +155,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="inline-block w-3 h-3 rounded-sm" style={{ backgroundColor: '#10b981' }} />
-                累计大小（GB）
+                累计时长（小时）
               </span>
             </div>
           </div>

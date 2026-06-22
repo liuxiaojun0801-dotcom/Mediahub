@@ -142,19 +142,28 @@ const ReceiverFields: React.FC = () => (
 );
 
 const PhoneField: React.FC = () => {
-  const [phone, setPhone] = useState("");
+  const [phones, setPhones] = useState(["", "", ""]);
+
+  const handlePhone = (index: number, value: string) => {
+    const cleaned = value.replace(/\D/g, "").slice(0, 11);
+    setPhones(prev => { const next = [...prev]; next[index] = cleaned; return next; });
+  };
 
   return (
-    <label className="block space-y-2">
-      <span className="block text-sm font-medium text-base-content/80">接收手机号码</span>
-      <input
-        type="text"
-        placeholder="请输入接收人手机号码"
-        value={phone}
-        onInput={(e) => setPhone(e.currentTarget.value.replace(/\D/g, "").slice(0, 11))}
-        className="w-full h-10 px-3 text-sm transition input input-bordered"
-      />
-    </label>
+    <div className="grid max-w-5xl gap-4 lg:grid-cols-3">
+      {phones.map((phone, i) => (
+        <label key={i} className="block space-y-2">
+          <span className="block text-sm font-medium text-base-content/80">接收手机号码 {i + 1}</span>
+          <input
+            type="text"
+            placeholder="请输入接收人手机号码"
+            value={phone}
+            onInput={(e) => handlePhone(i, e.currentTarget.value)}
+            className="w-full h-10 px-3 text-sm transition input input-bordered"
+          />
+        </label>
+      ))}
+    </div>
   );
 };
 
@@ -209,9 +218,7 @@ const NotificationSettings: React.FC = () => {
         </FormGroup>
         <FormGroup title="接收通知" desc="用于接收导出完成通知">
           <ReceiverFields />
-          <div className="grid max-w-5xl gap-4 lg:grid-cols-3">
-            <PhoneField />
-          </div>
+          <PhoneField />
         </FormGroup>
         <button
           onClick={handleSave}

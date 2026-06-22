@@ -19,7 +19,7 @@ export const LogPage: React.FC<LogPageProps> = ({ embedded = false }) => {
   const [endDate, setEndDate] = useState(defaultEnd);
   const [moduleFilter, setModuleFilter] = useState('所有模块');
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(50);
   const startDateRef = useRef<HTMLInputElement>(null);
   const endDateRef = useRef<HTMLInputElement>(null);
 
@@ -69,7 +69,7 @@ export const LogPage: React.FC<LogPageProps> = ({ embedded = false }) => {
   }, [totalPages, currentPage]);
 
   return (
-    <div className="flex flex-col h-full gap-6">
+    <div className="flex flex-col h-full gap-6 min-h-0">
 {!embedded && (
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold text-base-content">日志</h1>
@@ -78,7 +78,7 @@ export const LogPage: React.FC<LogPageProps> = ({ embedded = false }) => {
 
       <div className="flex items-center gap-3 flex-wrap">
         <SearchBar
-          placeholder="鎼滅储璇︽儏鎻忚堪"
+          placeholder="搜索详情描述"
           showDateRange={false}
           showRefresh={false}
           defaultStartDate={defaultStart}
@@ -131,17 +131,17 @@ export const LogPage: React.FC<LogPageProps> = ({ embedded = false }) => {
         </select>
       </div>
 
-      <div className="flex flex-col flex-1 gap-4">
-        <div className="flex-1">
-          <div className="overflow-x-auto rounded-lg bg-base-100">
+      <div className="flex flex-col flex-1 gap-4 min-h-0">
+        <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto">
+          <div className="rounded-lg bg-base-100">
             <table className="table w-full text-base">
               <thead>
                 <tr className="text-base text-base-content/60">
-                  <th className="w-36">级别</th>
-                  <th className="w-68">时间</th>
-                  <th className="w-48">模块</th>
-                  <th className="w-48">账号</th>
-                  <th>详情描述</th>
+                  <th className="sticky top-0 z-10 bg-base-100 w-36">级别</th>
+                  <th className="sticky top-0 z-10 bg-base-100 w-68">时间</th>
+                  <th className="sticky top-0 z-10 bg-base-100 w-48">模块</th>
+                  <th className="sticky top-0 z-10 bg-base-100 w-48">账号</th>
+                  <th className="sticky top-0 z-10 bg-base-100">详情描述</th>
                 </tr>
               </thead>
               <tbody>
