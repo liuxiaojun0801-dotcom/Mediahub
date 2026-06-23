@@ -45,7 +45,7 @@ export const initialRecorders: RecorderItem[] = [
       { id: 2, enabled: true, name: '通道2', code: 'CH-002', source: ch2 },
     ],
     space: 'A4',
-    channelStatus: '异常'
+    channelStatus: '离线'
   },
   {
     id: '5',
@@ -197,7 +197,7 @@ export const initialRecorders: RecorderItem[] = [
       { id: 2, enabled: true, name: '通道2', code: 'CH-002', source: ch2 },
     ],
     space: 'A3',
-    channelStatus: '异常'
+    channelStatus: '离线'
   },
   {
     id: '19',

@@ -111,7 +111,7 @@ export const RecorderTable: React.FC<RecorderTableProps> = ({ data, onAction, se
               <td className="text-base-content">{item.space}</td>
               <td>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className={`w-2 h-2 rounded-full ${item.channelStatus === '正常' ? 'bg-green-500' : 'bg-red-500'}`} />
+                  <span className={`w-2 h-2 rounded-full ${item.channelStatus === '正常' ? 'bg-green-500' : item.channelStatus === '异常' ? 'bg-red-500' : 'bg-gray-400'}`} />
                   <span className="text-base">{item.channelStatus}</span>
                 </span>
               </td>
@@ -157,7 +157,7 @@ export const RecorderTable: React.FC<RecorderTableProps> = ({ data, onAction, se
           <p className="mt-2 text-sm">通道数量：{item.channels.length}</p>
           <p className="mt-2 text-sm">通道状态：
             <span className="inline-flex items-center gap-1">
-              <span className={`w-2 h-2 rounded-full ${item.channelStatus === '正常' ? 'bg-green-500' : 'bg-red-500'}`} />
+              <span className={`w-2 h-2 rounded-full ${item.channelStatus === '正常' ? 'bg-green-500' : item.channelStatus === '异常' ? 'bg-red-500' : 'bg-gray-400'}`} />
               <span>{item.channelStatus}</span>
             </span>
           </p>

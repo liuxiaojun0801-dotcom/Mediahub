@@ -127,6 +127,7 @@ export const RecordPage: React.FC<RecordPageProps> = ({ defaultStatusFilter, def
             <option value="所有通道状态">所有通道状态</option>
             <option value="正常">正常</option>
             <option value="异常">异常</option>
+            <option value="离线">离线</option>
           </select>
           <button
             type="button"

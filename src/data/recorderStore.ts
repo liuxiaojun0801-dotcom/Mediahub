@@ -15,6 +15,7 @@ function load(): RecorderItem[] {
         if (!initial) return r;
         return {
           ...r,
+          channelStatus: initial.channelStatus, // sync channelStatus from initial data
           channels: r.channels.map((ch, i) => ({
             ...ch,
             source: ch.source || initial.channels[i]?.source || '',
